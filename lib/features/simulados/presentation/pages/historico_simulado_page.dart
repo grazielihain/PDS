@@ -14,6 +14,7 @@ class HistoricoSimuladoPage extends StatefulWidget {
 class _HistoricoSimuladoPageState extends State<HistoricoSimuladoPage> {
   final _auth = FirebaseAuth.instance;
   final _firestore = FirebaseFirestore.instance;
+  final _scrollController = ScrollController();
 
   // Estados de Filtro
   String _filtroSelecionado = 'ultimas'; // 'ultimas' ou 'categoria'
@@ -31,6 +32,12 @@ class _HistoricoSimuladoPageState extends State<HistoricoSimuladoPage> {
   void initState() {
     super.initState();
     _carregarDados();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   Future<void> _carregarDados() async {
@@ -390,13 +397,18 @@ class _HistoricoSimuladoPageState extends State<HistoricoSimuladoPage> {
                       );
                     }
 
-                    return ListView.builder(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24.0,
-                        vertical: 8.0,
-                      ),
-                      itemCount: documentos.length,
-                      itemBuilder: (context, index) {
+                    return Scrollbar(
+                      controller: _scrollController,
+                      thumbVisibility: true,
+                      child: ListView.builder(
+                        controller: _scrollController,
+                        primary: false,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24.0,
+                          vertical: 8.0,
+                        ),
+                        itemCount: documentos.length,
+                        itemBuilder: (context, index) {
                         final dados =
                             documentos[index].data() as Map<String, dynamic>;
 
@@ -611,6 +623,7 @@ class _HistoricoSimuladoPageState extends State<HistoricoSimuladoPage> {
                           ),
                         );
                       },
+                      ),
                     );
                   },
                 ),

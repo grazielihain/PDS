@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -356,7 +357,7 @@ class _MainLayoutShellState extends State<MainLayoutShell> {
                   _instituicaoSubscription?.cancel();
                   UserRoleCache().clear();
                   await FirebaseAuth.instance.signOut();
-                  if (context.mounted) context.go('/login');
+                  if (context.mounted) context.go(kIsWeb ? '/' : '/login');
                 },
               ),
               const SizedBox(width: 8),

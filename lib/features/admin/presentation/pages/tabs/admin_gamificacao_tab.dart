@@ -365,34 +365,49 @@ class _AdminGamificacaoTabState extends ConsumerState<AdminGamificacaoTab> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Stack(
       children: [
-        tabPageHeader(
-          'Gamificação',
-          'Configure pontuações e regras de gamificação dos simulados.',
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            tabPageHeader(
+              'Gamificação',
+              'Configure pontuações e regras de gamificação dos simulados.',
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: _abrirFormularioNovo,
+                      icon: const Icon(Icons.add),
+                      label: const Text('Nova Regra'),
+                    ),
+                    const SizedBox(height: 16),
+                    _buildLista(),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (!_mostrarFormulario) ...[
-                  FilledButton.icon(
-                    onPressed: _abrirFormularioNovo,
-                    icon: const Icon(Icons.add),
-                    label: const Text('Nova Regra'),
+        if (_mostrarFormulario)
+          Positioned.fill(
+            child: ColoredBox(
+              color: const Color(0x88000000),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 640),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(24),
+                    child: _buildFormulario(),
                   ),
-                  const SizedBox(height: 12),
-                ],
-                if (_mostrarFormulario) _buildFormulario(),
-                const SizedBox(height: 16),
-                _buildLista(),
-              ],
+                ),
+              ),
             ),
           ),
-        ),
       ],
     );
   }

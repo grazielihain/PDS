@@ -193,35 +193,23 @@ class _QuizSelectionPageState extends ConsumerState<QuizSelectionPage> {
                         color: const Color(0xFF1E3A8A),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Row(
+                      child: const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(
-                            Icons.play_circle_outline,
-                            color: Colors.white,
-                            size: 40,
+                          Text(
+                            'Pronto para estudar?',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                          SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Pronto para estudar?',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                SizedBox(height: 4),
-                                Text(
-                                  'Acesse "Fazer Quiz" no menu lateral para iniciar uma nova prova.',
-                                  style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 13,
-                                  ),
-                                ),
-                              ],
+                          SizedBox(height: 4),
+                          Text(
+                            'Acesse "Fazer Quiz" no menu lateral para iniciar uma nova prova.',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 13,
                             ),
                           ),
                         ],

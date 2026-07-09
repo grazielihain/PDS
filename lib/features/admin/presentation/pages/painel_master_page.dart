@@ -32,6 +32,7 @@ class _PainelMasterPageState extends State<PainelMasterPage>
   String _logoNomeArquivo = '';
   String _logoUrlExistente = '';
   bool _salvando = false;
+  final _auditoriaScrollController = ScrollController();
 
   static const List<Map<String, dynamic>> _coresPredefinidas = [
     {'nome': 'Azul Escuro', 'hex': '#1565C0'},
@@ -72,6 +73,7 @@ class _PainelMasterPageState extends State<PainelMasterPage>
     _tabController.dispose();
     _idBancoController.dispose();
     _nomeController.dispose();
+    _auditoriaScrollController.dispose();
     super.dispose();
   }
 
@@ -516,6 +518,7 @@ class _PainelMasterPageState extends State<PainelMasterPage>
 
   Widget _buildInstituicoes() {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         tabPageHeader('Instituições', 'Cadastre e gerencie as instituições da plataforma.'),
         // Barra de ação
@@ -1124,8 +1127,11 @@ class _PainelMasterPageState extends State<PainelMasterPage>
                 );
               }
               return Scrollbar(
+                controller: _auditoriaScrollController,
                 thumbVisibility: true,
                 child: ListView.builder(
+                  controller: _auditoriaScrollController,
+                  primary: false,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   itemCount: snapshot.data!.docs.length,
                   itemBuilder: (context, index) {

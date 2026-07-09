@@ -51,6 +51,14 @@ class AppTheme {
           borderRadius: BorderRadius.circular(8),
         ),
       ),
+      scrollbarTheme: ScrollbarThemeData(
+        thumbColor: WidgetStateProperty.all(Colors.grey.shade600),
+        trackColor: WidgetStateProperty.all(Colors.grey.shade200),
+        trackBorderColor: WidgetStateProperty.all(Colors.grey.shade400),
+        thickness: WidgetStateProperty.all(12),
+        radius: const Radius.circular(4),
+        interactive: true,
+      ),
     );
   }
 }

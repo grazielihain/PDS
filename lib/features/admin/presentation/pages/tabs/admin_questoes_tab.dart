@@ -63,6 +63,7 @@ class _AdminQuestoesTabState extends ConsumerState<AdminQuestoesTab> {
   List<_ImagemPendente> _imagensPendentes = [];
 
   late Stream<QuerySnapshot> _questoesStream;
+  final _listaScrollController = ScrollController();
 
   @override
   void initState() {
@@ -88,6 +89,7 @@ class _AdminQuestoesTabState extends ConsumerState<AdminQuestoesTab> {
     _textoController.dispose();
     _justificativaController.dispose();
     _pontosController.dispose();
+    _listaScrollController.dispose();
     for (final c in _alternativasControllers) {
       c.dispose();
     }
@@ -424,31 +426,49 @@ class _AdminQuestoesTabState extends ConsumerState<AdminQuestoesTab> {
         return _buildFormulario(colorScheme);
       }
 
-      return Column(
-        children: [
-          tabPageHeader(
-            'Questões',
-            'Cadastre, edite e exclua questões do banco de dados.',
-          ),
-          Container(
-            color: colorScheme.surfaceContainerLow,
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-            alignment: Alignment.centerRight,
-            child: FilledButton.icon(
-              onPressed: _formularioAberto ? null : _abrirFormularioNovo,
-              icon: const Icon(Icons.add),
-              label: const Text('Incluir Questão'),
+      return Stack(
+      children: [
+        Column(
+          children: [
+            tabPageHeader(
+              'Questões',
+              'Cadastre, edite e exclua questões do banco de dados.',
             ),
+            Container(
+              color: colorScheme.surfaceContainerLow,
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+              alignment: Alignment.centerLeft,
+              child: FilledButton.icon(
+                onPressed: _abrirFormularioNovo,
+                icon: const Icon(Icons.add),
+                label: const Text('Incluir Questão'),
+              ),
+            ),
+            _buildBarraFiltros(colorScheme),
+            Expanded(child: _buildListaQuestoes(colorScheme)),
+          ],
+        ),
+        if (_formularioAberto) ...[
+          const Positioned.fill(
+            child: ColoredBox(color: Color(0x88000000)),
           ),
-          _buildBarraFiltros(colorScheme),
-          if (_formularioAberto)
-            Flexible(
-              flex: 2,
+          Positioned(
+            left: 40,
+            right: 40,
+            top: 24,
+            bottom: 24,
+            child: Material(
+              elevation: 8,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              clipBehavior: Clip.antiAlias,
               child: _buildFormulario(colorScheme),
             ),
-          Expanded(child: _buildListaQuestoes(colorScheme)),
+          ),
         ],
-      );
+      ],
+    );
     });
   }
 
@@ -1024,8 +1044,11 @@ class _AdminQuestoesTabState extends ConsumerState<AdminQuestoesTab> {
         }
 
         return Scrollbar(
+          controller: _listaScrollController,
           thumbVisibility: true,
           child: ListView.builder(
+            controller: _listaScrollController,
+            primary: false,
             padding: const EdgeInsets.all(12),
             itemCount: docs.length,
             itemBuilder: (context, index) {

@@ -308,35 +308,51 @@ class _AdminMensagensTabState extends ConsumerState<AdminMensagensTab> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Stack(
       children: [
-        tabPageHeader(
-          'Mensagens',
-          'Crie mensagens de motivação exibidas ao fim dos simulados.',
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            tabPageHeader(
+              'Mensagens',
+              'Crie mensagens de motivação exibidas ao fim dos simulados.',
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (!widget.somenteLeitura) ...[
+                      FilledButton.icon(
+                        onPressed: _abrirFormularioNovo,
+                        icon: const Icon(Icons.add),
+                        label: const Text('Nova Mensagem'),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                    _buildLista(),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (!_mostrarFormulario && !widget.somenteLeitura) ...[
-                  FilledButton.icon(
-                    onPressed: _abrirFormularioNovo,
-                    icon: const Icon(Icons.add),
-                    label: const Text('Nova Mensagem'),
+        if (_mostrarFormulario && !widget.somenteLeitura)
+          Positioned.fill(
+            child: ColoredBox(
+              color: const Color(0x88000000),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 640),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(24),
+                    child: _buildFormulario(),
                   ),
-                  const SizedBox(height: 12),
-                ],
-                if (_mostrarFormulario && !widget.somenteLeitura)
-                  _buildFormulario(),
-                const SizedBox(height: 16),
-                _buildLista(),
-              ],
+                ),
+              ),
             ),
           ),
-        ),
       ],
     );
   }

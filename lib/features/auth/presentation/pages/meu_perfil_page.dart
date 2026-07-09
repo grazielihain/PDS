@@ -36,6 +36,7 @@ class __MeuPerfilPageState extends State<MeuPerfilPage> {
   ];
   String _avatarSelecionado = '🐱';
   bool _carregando = true;
+  final _scrollController = ScrollController();
 
   bool _ocultarSenhaAtual = true;
   bool _ocultarNovaSenha = true;
@@ -190,6 +191,7 @@ class __MeuPerfilPageState extends State<MeuPerfilPage> {
     _senhaAtualController.dispose();
     _novaSenhaController.dispose();
     _confirmarSenhaController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -204,12 +206,17 @@ class __MeuPerfilPageState extends State<MeuPerfilPage> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 800),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 24.0,
-              vertical: 32.0,
-            ),
-            child: Column(
+          child: Scrollbar(
+            controller: _scrollController,
+            thumbVisibility: true,
+            child: SingleChildScrollView(
+              controller: _scrollController,
+              primary: false,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 24.0,
+                vertical: 32.0,
+              ),
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Column(
@@ -421,6 +428,7 @@ class __MeuPerfilPageState extends State<MeuPerfilPage> {
                   ],
                 ),
               ],
+            ),
             ),
           ),
         ),

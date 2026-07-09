@@ -1006,120 +1006,128 @@ class _LandingPageState extends ConsumerState<LandingPage>
   //  ABA ACESSAR (LOGIN)
 
   Widget _buildLogin() {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(32),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset(
-                'assets/images/logo_rumo_quiz.png',
-                height: 90,
-                fit: BoxFit.contain,
-                errorBuilder: (_, _, _) =>
-                    const Icon(Icons.school, size: 70, color: _verdePrimario),
-              ),
-              const SizedBox(height: 28),
-              const Text(
-                'Acesse sua conta',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: _verdePrimario,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Entre com o e-mail e senha cadastrados pela sua instituição.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
-              ),
-              const SizedBox(height: 36),
-              Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    TextFormField(
-                      controller: _emailCtrl,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: const InputDecoration(
-                        labelText: 'E-mail',
-                        prefixIcon: Icon(Icons.email_outlined),
-                      ),
-                      validator: (v) =>
-                          v == null || v.isEmpty ? 'Insira seu e-mail' : null,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final contentWidth = constraints.maxWidth > 484
+            ? 420.0
+            : (constraints.maxWidth - 64).clamp(280.0, 420.0);
+
+        return Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(32),
+            child: SizedBox(
+              width: contentWidth,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Image.asset(
+                      'assets/images/logo_rumo_quiz.png',
+                      height: 90,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) =>
+                          const Icon(Icons.school, size: 70, color: _verdePrimario),
                     ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _senhaCtrl,
-                      obscureText: _ocultarSenha,
-                      decoration: InputDecoration(
-                        labelText: 'Senha',
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _ocultarSenha
-                                ? Icons.visibility_off
-                                : Icons.visibility,
+                  ),
+                  const SizedBox(height: 28),
+                  const Text(
+                    'Acesse sua conta',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: _verdePrimario,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Entre com o e-mail e senha cadastrados pela sua instituição.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
+                  ),
+                  const SizedBox(height: 36),
+                  Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TextFormField(
+                          controller: _emailCtrl,
+                          keyboardType: TextInputType.emailAddress,
+                          decoration: const InputDecoration(
+                            labelText: 'E-mail',
+                            prefixIcon: Icon(Icons.email_outlined),
                           ),
-                          onPressed: () => setState(
-                            () => _ocultarSenha = !_ocultarSenha,
-                          ),
+                          validator: (v) =>
+                              v == null || v.isEmpty ? 'Insira seu e-mail' : null,
                         ),
-                      ),
-                      validator: (v) =>
-                          v == null || v.isEmpty ? 'Insira sua senha' : null,
-                      onFieldSubmitted: (_) => _fazerLogin(),
-                    ),
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        onPressed: _mostrarModalRecuperarSenha,
-                        child: const Text('Esqueci minha senha'),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 250),
-                      child: _carregando
-                          ? const Center(
-                              key: ValueKey('loading'),
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(vertical: 8),
-                                child: CircularProgressIndicator(
-                                  color: _verdeAqua,
-                                ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          controller: _senhaCtrl,
+                          obscureText: _ocultarSenha,
+                          decoration: InputDecoration(
+                            labelText: 'Senha',
+                            prefixIcon: const Icon(Icons.lock_outline),
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                _ocultarSenha
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
                               ),
-                            )
-                          : FilledButton(
-                              key: const ValueKey('btn'),
-                              onPressed: _fazerLogin,
-                              style: FilledButton.styleFrom(
-                                backgroundColor: _verdePrimario,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 16,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                              ),
-                              child: const Text(
-                                'Entrar',
-                                style: TextStyle(fontSize: 16),
+                              onPressed: () => setState(
+                                () => _ocultarSenha = !_ocultarSenha,
                               ),
                             ),
+                          ),
+                          validator: (v) =>
+                              v == null || v.isEmpty ? 'Insira sua senha' : null,
+                          onFieldSubmitted: (_) => _fazerLogin(),
+                        ),
+                        const SizedBox(height: 8),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: _mostrarModalRecuperarSenha,
+                            child: const Text('Esqueci minha senha'),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 16),
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 250),
+                    child: _carregando
+                        ? const Center(
+                            key: ValueKey('loading'),
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 8),
+                              child: CircularProgressIndicator(color: _verdeAqua),
+                            ),
+                          )
+                        : FilledButton(
+                            key: const ValueKey('btn'),
+                            onPressed: _fazerLogin,
+                            style: FilledButton.styleFrom(
+                              backgroundColor: _verdePrimario,
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            child: const Text(
+                              'Entrar',
+                              style: TextStyle(fontSize: 16),
+                            ),
+                          ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 

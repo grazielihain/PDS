@@ -11,6 +11,7 @@ class MeusResultadosPage extends StatefulWidget {
 
 class _MeusResultadosPageState extends State<MeusResultadosPage> {
   bool _carregando = true;
+  final _scrollController = ScrollController();
 
   // Métricas gerais
   int _totalProvas = 0;
@@ -30,6 +31,12 @@ class _MeusResultadosPageState extends State<MeusResultadosPage> {
   void initState() {
     super.initState();
     _carregarDados();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   Future<void> _carregarDados() async {
@@ -125,9 +132,14 @@ class _MeusResultadosPageState extends State<MeusResultadosPage> {
       backgroundColor: Colors.grey.shade50,
       body: RefreshIndicator(
         onRefresh: _carregarDados,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Center(
+        child: Scrollbar(
+          controller: _scrollController,
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            controller: _scrollController,
+            primary: false,
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 900),
               child: Padding(
@@ -301,6 +313,7 @@ class _MeusResultadosPageState extends State<MeusResultadosPage> {
                   ],
                 ),
               ),
+            ),
             ),
           ),
         ),

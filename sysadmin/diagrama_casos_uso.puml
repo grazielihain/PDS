@@ -1,0 +1,127 @@
+@startuml diagrama_casos_uso
+title Diagrama de Casos de Uso — Rumo Quiz
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam usecase {
+    BackgroundColor White
+    BorderColor DarkGray
+    ArrowColor DarkGray
+}
+skinparam actor {
+    BorderColor DarkGray
+}
+
+left to right direction
+
+' ═══════════════════════════════
+'  ATORES
+' ═══════════════════════════════
+
+actor "Usuário" as user #LightGray
+actor "Master" as master #crimson
+actor "Admin" as admin #darkorange
+actor "Acess2\n(Colaborador)" as acess2 #SeaGreen
+actor "Acess3\n(Aluno)" as aluno #SteelBlue
+
+' Hierarquia: todos herdam Usuário
+master  --|> user
+admin   --|> user
+acess2  --|> user
+aluno   --|> user
+
+' Força os filhos a ficarem explicitamente ABAIXO do Usuário
+user <|-- master
+user <|-- admin
+user <|-- acess2
+user <|-- aluno
+
+' ═══════════════════════════════
+'  CASOS DE USO
+' ═══════════════════════════════
+
+rectangle "Rumo Quiz" {
+
+    package "Autenticação" {
+        (Fazer Login) as UC01
+        (Recuperar Senha) as UC02
+    }
+
+    package "Gestão do Sistema\n(Master)" {
+        (Gerenciar Instituições) as UC03
+        (Gerenciar Todos\nos Usuários) as UC05
+    }
+
+    package "Gestão Institucional\n(Master / Admin)" {
+        (Configurar White-Label) as UC04
+        (Gerenciar Usuários\nda Instituição) as UC06
+        (Gerenciar Categorias\ne Assuntos) as UC07
+        (Configurar Tipos\nde Simulado) as UC08
+        (Configurar Gamificação) as UC09
+        (Visualizar Painel\nAdministrativo) as UC10
+        (Visualizar Auditoria) as UC11
+    }
+
+    package "Gestão de Conteúdo\n(Acess2)" {
+        (Criar e Editar Questões) as UC12
+        (Excluir Questão Própria) as UC13
+    }
+
+    package "Simulado\n(Acess3)" {
+        (Selecionar e Iniciar\nSimulado) as UC14
+        (Responder Questões) as UC15
+        (Visualizar Resultado) as UC16
+        (Revisar Gabarito) as UC17
+        (Emitir Certificado) as UC18
+    }
+
+    package "Histórico e Dashboard\n(Acess3)" {
+        (Visualizar Histórico\nde Simulados) as UC19
+        (Visualizar Dashboard\nPessoal) as UC20
+    }
+}
+
+' ═══════════════════════════════
+'  ASSOCIAÇÕES
+' ═══════════════════════════════
+
+' Usuário base (todos os papéis)
+user --> UC01
+user --> UC02
+
+' Master
+master --> UC03
+master --> UC04
+master --> UC05
+master --> UC10
+master --> UC11
+
+' Admin
+admin --> UC04
+admin --> UC06
+admin --> UC07
+admin --> UC08
+admin --> UC09
+admin --> UC10
+admin --> UC11
+
+' Acess2
+acess2 --> UC12
+acess2 --> UC13
+
+' Acess3 / Aluno
+aluno --> UC14
+aluno --> UC16
+aluno --> UC19
+aluno --> UC20
+
+' ═══════════════════════════════
+'  INCLUDE / EXTEND
+' ═══════════════════════════════
+
+UC14 .> UC15 : <<include>>
+UC16 .> UC14 : <<include>>
+UC17 .> UC16 : <<extend>>
+UC18 .> UC16 : <<extend>>
+
+@enduml

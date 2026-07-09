@@ -39,6 +39,9 @@ class _PainelAdminPageState extends ConsumerState<PainelAdminPage> {
   String _roleCriador = '';
   bool _carregando = true;
   Stream<QuerySnapshot>? _auditoriaStream;
+  final _auditoriaScrollController = ScrollController();
+  final _homeScrollController = ScrollController();
+  final _painelAdminScrollController = ScrollController();
 
   // Painel Administrativo – identidade visual
   final _formKeyIdentidade = GlobalKey<FormState>();
@@ -105,6 +108,9 @@ class _PainelAdminPageState extends ConsumerState<PainelAdminPage> {
     _nomeUsuarioController.dispose();
     _emailUsuarioController.dispose();
     _senhaUsuarioController.dispose();
+    _auditoriaScrollController.dispose();
+    _homeScrollController.dispose();
+    _painelAdminScrollController.dispose();
     super.dispose();
   }
 
@@ -629,11 +635,16 @@ class _PainelAdminPageState extends ConsumerState<PainelAdminPage> {
               : 'Visão geral com os principais indicadores da instituição.',
         ),
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+          child: Scrollbar(
+            controller: _homeScrollController,
+            thumbVisibility: true,
+            child: SingleChildScrollView(
+              controller: _homeScrollController,
+              primary: false,
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                 LayoutBuilder(builder: (context, constraints) {
             final full = constraints.maxWidth < 600;
             final w = full ? constraints.maxWidth : 220.0;
@@ -693,6 +704,7 @@ class _PainelAdminPageState extends ConsumerState<PainelAdminPage> {
             );
                 }),
               ],
+            ),
             ),
           ),
         ),
@@ -765,11 +777,16 @@ class _PainelAdminPageState extends ConsumerState<PainelAdminPage> {
           'Configure a identidade visual e os patrocinadores da instituição.',
         ),
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+          child: Scrollbar(
+            controller: _painelAdminScrollController,
+            thumbVisibility: true,
+            child: SingleChildScrollView(
+              controller: _painelAdminScrollController,
+              primary: false,
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                 // Identidade Visual
                 const Text('Identidade Visual',
               style:
@@ -1032,6 +1049,7 @@ class _PainelAdminPageState extends ConsumerState<PainelAdminPage> {
               ),
             ),
               ],
+            ),
             ),
           ),
         ),
@@ -1578,8 +1596,11 @@ class _PainelAdminPageState extends ConsumerState<PainelAdminPage> {
           );
         }
         return Scrollbar(
+          controller: _auditoriaScrollController,
           thumbVisibility: true,
           child: ListView.builder(
+            controller: _auditoriaScrollController,
+            primary: false,
             padding: const EdgeInsets.all(16),
             itemCount: top10.length,
             itemBuilder: (context, i) {
